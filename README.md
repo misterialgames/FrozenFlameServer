@@ -17,7 +17,7 @@ These are early estimates and may change.
 ## Windows
 
 1. In your Steam Library, show **Tools** and install **Frozen Flame - Dedicated Server**. Right-click it and select **Manage > Browse local files**.
-2. Open [start-server.bat](./start-server.bat), press the download button, and put the file next to `FrozenFlameServer.exe`. Open the file in Notepad, set your name and password, then double-click it.
+2. Open [start-server.bat](./start-server.bat), press the download button, and put the file next to `FrozenFlameServer.exe`. Open the file in Notepad and set your server name. A password is optional. Then double-click the file.
 3. Open Frozen Flame, add `127.0.0.1` to your saved servers, and join it.
 
 ## Linux
@@ -27,7 +27,7 @@ These are early estimates and may change.
    ```sh
    "$HOME/steamcmd/steamcmd.sh" +force_install_dir "$HOME/frozen-flame-server" +login anonymous +app_update 1348640 validate +quit
    ```
-2. Open [start-server.sh](./start-server.sh), press the download button, and put the file in the server folder. Open it in a text editor to set your name and password, then run:
+2. Open [start-server.sh](./start-server.sh), press the download button, and put the file in the server folder. Open it in a text editor and set your server name. A password is optional. Then run:
 
    ```sh
    cd "$HOME/frozen-flame-server" && bash ./start-server.sh
@@ -36,9 +36,9 @@ These are early estimates and may change.
 
 ## Docker
 
-Use Docker on an x86-64 Linux host with a non-root account that has Docker access.
+Use Docker Compose on an x86-64 Linux host with a non-root account that has Docker access.
 
-Open the [docker](./docker) folder and run:
+Download and extract this repository, then open the [docker](./docker) folder and run:
 
 ```sh
 mkdir -p data
@@ -46,7 +46,7 @@ cp .env.example .env
 printf '\nHOST_UID=%s\nHOST_GID=%s\n' "$(id -u)" "$(id -g)" >> .env
 ```
 
-Edit `.env` and set `SERVER_NAME` and `SERVER_PASSWORD`. Then run:
+Edit `.env` and set `SERVER_NAME`. `SERVER_PASSWORD` is optional. Then run:
 
 ```sh
 docker compose up -d
@@ -54,12 +54,42 @@ docker compose up -d
 
 See the [Docker guide](./docs/DOCKER.md) for updates and save locations.
 
-## Invite friends
+## Play with friends
 
-Have your friends add the server address and enter its password. Use your local address on the same network. For friends elsewhere, use a VPN or [forward the server ports](./docs/SETTINGS.md#ports).
+Give your friends the server address. They add it to their saved servers in the game and join. If you set a password, they need that too.
 
-## More
+| Where your friends are | Address to give them |
+| --- | --- |
+| Same home network | The local address of the server computer, for example `192.168.1.10` |
+| Anywhere else | Your public IP address, after you [open the server ports](./docs/SETTINGS.md#ports) on your router |
+| Same VPN as you | The VPN address of the server computer |
 
-- [Settings and backups](./docs/SETTINGS.md)
-- [SteamCMD installs, updates, and beta server](./docs/STEAMCMD.md)
-- [RCON commands and item IDs](./docs/RCON.md)
+## Change the game rules
+
+[Game.ini](./Game.ini) holds the rules of your world: player and monster damage, monster health, leveling speed, day length, PvP, what drops on death, building costs, and more. Each setting has a short explanation in the file.
+
+1. Start the server once, then stop it.
+2. Copy [Game.ini](./Game.ini) to the config folder. Create the folder if needed.
+   - Windows: `FrozenFlame\Saved\Config\WindowsServer` inside the server folder
+   - Linux: `FrozenFlame/Saved/Config/LinuxServer` inside the server folder
+   - Docker: `data/Config/LinuxServer` inside the [docker](./docker) folder
+3. Remove the semicolon in front of a setting, change its value, and start the server again.
+
+For example, this doubles monster health:
+
+```ini
+MonstersHealthMultiplier=2.0
+```
+
+## Manage your server
+
+With [RCON](./docs/RCON.md) you can kick or ban players, save the world, send messages, and give items while the server is running.
+
+- [All commands](./RCON.commands)
+- [Item IDs](./ITEMS.md) for giving items to players
+
+## More guides
+
+- [Settings, ports, and backups](./docs/SETTINGS.md)
+- [Updates and the beta server](./docs/STEAMCMD.md)
+- [Docker](./docs/DOCKER.md)

@@ -4,7 +4,7 @@ Use the same version of Frozen Flame on the server and on every player's game. S
 
 ## Windows
 
-Download and extract [SteamCMD](https://developer.valvesoftware.com/wiki/SteamCMD#Windows). Open PowerShell in the SteamCMD folder and run:
+Download and extract [SteamCMD](https://steamcdn-a.akamaihd.net/client/installer/steamcmd.zip). Open PowerShell in the SteamCMD folder and run:
 
 ```powershell
 .\steamcmd.exe +force_install_dir "C:\FrozenFlameServer" +login anonymous +app_update 1348640 validate +quit
@@ -45,7 +45,7 @@ Players using the game's beta need the beta server. Add `-beta candidate` to the
 "$HOME/steamcmd/steamcmd.sh" +force_install_dir "$HOME/frozen-flame-server-beta" +login anonymous +app_update 1348640 -beta candidate validate +quit
 ```
 
-Put [start-server.sh](../start-server.sh) in the Linux beta folder, set your name and password in it, then run:
+Open [start-server.sh](../start-server.sh), press the download button, and put it in the Linux beta folder. Open it in a text editor and set your server name in it. Then run:
 
 ```sh
 cd "$HOME/frozen-flame-server-beta" && bash ./start-server.sh
