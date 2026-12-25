@@ -34,11 +34,32 @@ These are early estimates and may change.
    ```
 3. Open Frozen Flame, add your Linux server's address to your saved servers, and join it.
 
+## Docker
+
+Use Docker on an x86-64 Linux host with a non-root account that has Docker access.
+
+Open the [docker](./docker) folder and run:
+
+```sh
+mkdir -p data
+cp .env.example .env
+printf '\nHOST_UID=%s\nHOST_GID=%s\n' "$(id -u)" "$(id -g)" >> .env
+```
+
+Edit `.env` and set `SERVER_NAME` and `SERVER_PASSWORD`. Then run:
+
+```sh
+docker compose up -d
+```
+
+See the [Docker guide](./docs/DOCKER.md) for updates and save locations.
+
 ## Invite friends
 
 Have your friends add the server address and enter its password. Use your local address on the same network. For friends elsewhere, use a VPN or [forward the server ports](./docs/SETTINGS.md#ports).
 
+## More
+
 - [Settings and backups](./docs/SETTINGS.md)
 - [SteamCMD installs, updates, and beta server](./docs/STEAMCMD.md)
-- [Docker](./docs/DOCKER.md)
 - [RCON commands and item IDs](./docs/RCON.md)
