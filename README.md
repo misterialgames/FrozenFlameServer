@@ -1,137 +1,104 @@
-[阅读中文版教程](./README_CN.md)
+# Frozen Flame Dedicated Server
 
-# Frozen Flame - Dedicated Server
+The dedicated server supports the Heaven campaign. Use the same game version on the server and on every player's client.
 
-You will need a static (public) IP address, so people will be able to connect to your server.
+## Set up a private world
 
-#  Installation via Steam
+Copy [Game.ini](./Game.ini) into `FrozenFlame\Saved\Config\WindowsServer` inside the dedicated server folder. Create the folder if needed. Edit these two settings before starting the server:
 
-Find `Frozen Flame - Dedicated server` in your Steam library and install it.
-Then click on it and open local files folder.
+- `ServerPassword` sets the password players enter to join. An empty value allows players to join without a password.
+- `MaxPlayers` limits how many players can join at once. The example uses 10.
 
-#  Installation via SteamCMD
+The example disables PvP between players who are not friends. Restart the server after changing its settings.
 
-You can use [SteamCmd](https://developer.valvesoftware.com/wiki/SteamCMD) tool to download a server.
+Friends need an address they can reach. Use a local network or VPN, or forward the required ports on your router for friends connecting over the internet.
 
-Use the next AppID `1348640`
+## Install on Windows
 
-# Running on Windows
+In Steam, select the `candidate` branch for **Frozen Flame - Dedicated Server** in the library. To install that branch with SteamCMD, run:
 
-Open a folder of Dedicated server and launch `FrozenFlameServer.exe` with `-log` command line argument. 
-After that a game console will be shown. You can try to add it to your game private servers list with `127.0.0.1` IP by default (for local tests).
-
-# Installation on Linux
-Use the next example to install the game server on Linux:
+```powershell
+.\steamcmd.exe +force_install_dir "C:\FrozenFlameServer" +login anonymous +app_update 1348640 -beta candidate validate +quit
 ```
-1.    adduser steam
-2.    passwd steam
-3.    dnf install glibc.i686 libstdc++.i686 tmux screen -y
-4.    su - steam
-5.    curl -sqL "https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz" | tar zxvf -
-6.    force_install_dir ./frozen_flame/
-7.    login anonymous
-8.    app_update 1348640 validate
-9.    quit
+
+## Start on Windows
+
+Open PowerShell in the server folder and run:
+
+```powershell
+.\FrozenFlameServer.exe -log -MetaGameServerName="My Heaven Server" -Port=7777 -QueryPort=27015
 ```
-*Thanks to Chester for community support.*
 
-# Installation on Docker
-https://github.com/ragingdave/frozen-flame-docker
+`-log` opens the server console. `-MetaGameServerName` sets the name shown in the saved servers screen. `-Port` sets the game port. `-QueryPort` sets the Steam query port.
 
-# Installation on Helm/Kubernetes or Docker
-https://gitlab.com/japtain_cack/frozenflame-server
+Add the server address in the game's saved servers screen. If the server and game are running on the same computer, use `127.0.0.1`.
 
-# Example Install and launch files
+## Install on Linux with SteamCMD
 
-### Install/Update - Create a .bat  or .sh file with the following contents to install the dedicated server. 
+Install the 32-bit libraries required by SteamCMD for your distribution. Run these commands from a regular user account:
 
-`
-"path\to\steamcmd.exe" +force_install_dir "path\to\install\DedicatedServer" +login anonymous +app_update 1348640 validate +quit
-`
-
-### Launcher -Create a .bat  or .sh file with the following contents to launch you server. 
-
-`
-"path\to\FrozenFlameServer.exe" -log -LOCALLOGTIMES -MetaGameServerName="YOURSERVERNAME" -ip=xxx.xxx.xxx.xxx -Port=7777 -queryPort=25575 -RconPort=27015 -RconPassword=YOURPASSWORD 
-`
-
-# Command line arguments
-
-`-log` - Shows a server console
-
-`-LOCALLOGTIMES` - Use a local timezone 
-
-`-port` - Sets custom Game port. This is used by client to connect
-
-`-queryPort` - Sets custom Query Port. Used by Steam to get server info 
-
-`-ip` - Sets your public IP 
-
-`-MetaGameServerName=CoolServer` - Set server name
-
-`-noeac` - Start the game with no EasyAntiCheat (clients also should be started without it)
-
-`RconPassword=password` - Set Rcon password
-
-`RconPort=` - Set Rcon port
-
-# RCON
-
-In order to access Rcon you can utilize any interface of your choice (e.g. mcrcon : https://github.com/Tiiffi/mcrcon ).
-
-Use the server's IP, Rcon Port and Rcon Password to connect to the server. Upon successful connection you can proceed to use server commands.
-
-NOTE: Make sure to enter the password in the "admin:< Rcon Password >" format.
-
-You can find the existing server commands here:
-
-https://github.com/DreamsideInteractive/FrozenFlameServer/blob/main/RCON.commands
-
-# Configuration files
-Create a `Game.ini` file at:
-
-For Windows: `Your Dedicated Server Folder\FrozenFlame\Saved\Config\WindowsServer` folder.
-
-For Linux: `Your Dedicated Server Folder\FrozenFlame\Saved\Config\LinuxServer` folder.
-
-Here is an example of [Game.ini](https://github.com/DreamsideInteractive/FrozenFlameServer/blob/main/Game.ini) server config file.
-
-Each game mode has some default settings which can be changed only in game mode configs (just add them to the same folder)
-
-Campaign mode - [HeavenNormal.ini](https://github.com/DreamsideInteractive/FrozenFlameServer/blob/main/GameModeSurvive.ini)
-
-Cataclysm mode - [GameModeSurvive.ini](https://github.com/DreamsideInteractive/FrozenFlameServer/blob/main/GameModeSurvive.ini)
-
-Use the [Engine.ini](https://github.com/DreamsideInteractive/FrozenFlameServer/blob/main/Engine.ini) to change the game mode or make a server visible in public servers list.
-
-# F.A.Q.
-
-### Disconnecting from server after 20-30s
-Make sure that your server supports `EasyAntiCheat` and players using it as well.
-It should be in the end og server log right after start `LogEOSAnalytics: Start Session (User: ...)`
-
-If for some reason it doesn't work - players can play on your dedicated server only without EasyAntiCheat (a second option on Steam game start).
-
-Steam might be also required.
-
-### Where to find the game save files?
-The default location for save files are:
-`Frozen Flame - Dedicated Server\FrozenFlame\Saved\SaveGames`
-
-### Which ports might be required?
-Default ports list:
+```sh
+mkdir -p "$HOME/steamcmd"
+cd "$HOME/steamcmd"
+curl -fL https://steamcdn-a.akamaihd.net/client/installer/steamcmd_linux.tar.gz -o steamcmd_linux.tar.gz
+tar -xzf steamcmd_linux.tar.gz
+./steamcmd.sh +force_install_dir "$HOME/frozen-flame-server" +login anonymous +app_update 1348640 -beta candidate validate +quit
 ```
-# Query Ports
-25575
-27015/udp
 
-# RCON Ports
-27015
+## Run with Docker
 
-# Server Ports
-7777/udp
-7777
+On an x86-64 Linux host with Docker Compose, open the [docker](./docker) folder and copy the settings file:
+
+```sh
+cp .env.example .env
 ```
-### Server Crashes after Tutorial
 
-If you are crashing after the tutorial, install the standard [Steam Client](https://store.steampowered.com/about/) on the server you are hosting from. You simply need to install it and let it update. Once complete you can close it. 
+Edit `.env` and set `SERVER_PASSWORD`. Use `STEAM_BRANCH=candidate` for the candidate branch, or leave it empty for the default branch. Then run:
+
+```sh
+docker compose up -d
+```
+
+Use `docker compose stop` to stop the server. To check for a Steam update, run `docker compose restart`. After editing `.env`, use `docker compose up -d` to apply the changes.
+
+The `server-world` volume keeps your `Saved` folder separate from the Steam install. Updates stage a second copy of the server files. To back up your world, stop the server and copy the folder out:
+
+```sh
+docker compose stop
+mkdir -p data
+docker compose cp frozen-flame:/var/lib/frozen-flame/world/Saved ./data/
+```
+
+To use your own UTF-8 `Game.ini`, stop the server after the first run and copy the file to its config folder:
+
+```sh
+docker compose cp ./Game.ini frozen-flame:/var/lib/frozen-flame/world/Saved/Config/LinuxServer/Game.ini
+docker compose up -d
+```
+
+The server takes its password and player limit from `.env`.
+
+## Ports
+
+| Port | Protocol | Used for |
+| --- | --- | --- |
+| 7777 | UDP | Game connections |
+| 7777 | TCP | Status in the saved servers screen |
+| 27015 | UDP | Steam queries |
+| 25575 | TCP | RCON, when enabled |
+
+## RCON
+
+RCON stays off when no password is set. To enable it, start the server with `-RconPassword="your-password"` and use a long, unique password. Use `-RconEnabled=False` to turn RCON off. Use `-RconPort=25575` to set its port.
+
+RCON traffic is unencrypted. Keep its port off the public internet and connect over a local network or VPN. Passwords given on the command line can appear in the server log. Remove them before sharing it.
+
+Connect using the server address and RCON port. Enter the password as `admin:your-password` in your RCON client. See the [server command reference](./RCON.commands) and [item IDs](./ITEMS.md).
+
+## Back up your world
+
+Stop the server and copy `FrozenFlame\Saved\SaveGames` to a separate location. Back up this folder before updating the server or changing its settings.
+
+## Local co-op
+
+Use **World Settings** in the game to set up a local co-op world.
