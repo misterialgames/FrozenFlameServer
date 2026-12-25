@@ -1,6 +1,10 @@
 services:
   frozen-flame:
-    build: .
+    build:
+      context: .
+      args:
+        HOST_UID: "${HOST_UID:-1000}"
+        HOST_GID: "${HOST_GID:-1000}"
     platform: linux/amd64
     env_file: .env
     environment:
@@ -19,8 +23,11 @@ services:
       # - "127.0.0.1:${RCON_PORT:-25575}:${RCON_PORT:-25575}/tcp"
     volumes:
       - server-install:/var/lib/frozen-flame/install
-      - server-world:/var/lib/frozen-flame/world
+      - type: bind
+        source: ./data
+        target: /var/lib/frozen-flame/world/Saved
+        bind:
+          create_host_path: false
 
 volumes:
   server-install:
-  server-world:

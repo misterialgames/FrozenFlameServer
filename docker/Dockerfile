@@ -1,10 +1,17 @@
 FROM debian:trixie-slim
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates curl lib32gcc-s1 lib32stdc++6 util-linux \
+ARG HOST_UID=1000
+ARG HOST_GID=1000
+
+RUN if ! [ "$HOST_UID" -gt 0 ] 2>/dev/null || ! [ "$HOST_GID" -gt 0 ] 2>/dev/null; then \
+        echo 'Set HOST_UID and HOST_GID to the IDs of a non-root Linux user.' >&2; exit 1; \
+    fi \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends ca-certificates curl lib32gcc-s1 lib32stdc++6 \
     && rm -rf /var/lib/apt/lists/* \
-    && useradd --create-home --shell /bin/bash steam \
-    && install -d -o steam -g steam /home/steam/steamcmd /var/lib/frozen-flame/install /var/lib/frozen-flame/world
+    && groupadd --non-unique --gid "$HOST_GID" steam \
+    && useradd --non-unique --uid "$HOST_UID" --gid steam --create-home --shell /bin/bash steam \
+    && install -d -o steam -g steam /home/steam/steamcmd /var/lib/frozen-flame/install /var/lib/frozen-flame/world/Saved
 
 USER steam
 WORKDIR /home/steam
