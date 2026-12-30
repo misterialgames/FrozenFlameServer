@@ -41,7 +41,7 @@ Use the player IDs shown by `Admin_GetOnlinePlayers`. Angle brackets mark requir
 
 - `Admin_GetPlayerInventory <PlayerID>` lists item IDs and quantities in a player's inventory.
 - `Admin_GetItemTypeInfo <ItemID>` shows item details.
-- `Admin_AddItem <PlayerID> <ItemID> <Amount>` gives items to a player. See the [item IDs](./ITEMS.md).
+- `Admin_AddItem <PlayerID> <ItemID> <Amount>` gives items to a player. See the [item IDs](https://github.com/misterialgames/FrozenFlameMods/blob/main/names/items.md).
 - `Admin_RemoveItem <PlayerID> <ItemID> <Amount>` removes items from a player.
 - `Admin_AddFlame <PlayerID> <Amount>` gives a player XP.
 - `Admin_RemoveFlame <PlayerID> <Amount>` removes XP within the player's current level.

@@ -9,4 +9,4 @@ RCON lets you administer your server from a client on your local network or VPN.
 RCON traffic is unencrypted. Keep its port off the internet. Passwords passed on the command line can appear in the server log. Remove them before sharing a log.
 
 - [Server commands](../RCON.commands)
-- [Item IDs](../ITEMS.md)
+- [Item IDs](https://github.com/misterialgames/FrozenFlameMods/blob/main/names/items.md)
