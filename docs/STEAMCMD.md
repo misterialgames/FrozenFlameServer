@@ -29,26 +29,28 @@ Install or update the normal server:
 
 To keep it running after logout, install and open `tmux` before running the [Linux start command](../README.md#linux). Press **Ctrl+B**, then **D**, to leave it running. Run `tmux attach` to return to it.
 
-## Server for the beta version
+## Server for the experimental version
 
-Players using the game's beta need the beta server. Add `-beta candidate` to the install or update command. Use separate install folders to keep both versions.
+Players using the experimental game version need the experimental server. Add `-beta experimental` to the install or update command. Use separate install folders to keep both versions.
 
 **Windows**
 
 ```powershell
-.\steamcmd.exe +force_install_dir "C:\FrozenFlameServer-beta" +login anonymous +app_update 1348640 -beta candidate validate +quit
+.\steamcmd.exe +force_install_dir "C:\FrozenFlameServer-beta" +login anonymous +app_update 1348640 -beta experimental validate +quit
 ```
 
 **Linux**
 
 ```sh
-"$HOME/steamcmd/steamcmd.sh" +force_install_dir "$HOME/frozen-flame-server-beta" +login anonymous +app_update 1348640 -beta candidate validate +quit
+"$HOME/steamcmd/steamcmd.sh" +force_install_dir "$HOME/frozen-flame-server-beta" +login anonymous +app_update 1348640 -beta experimental validate +quit
 ```
 
-Open [start-server.sh](../start-server.sh), press the download button, and put it in the Linux beta folder. Open it in a text editor and set your server name in it. Then run:
+Open [start-server.sh](../start-server.sh), press the download button, and put it in the Linux experimental server folder. Open it in a text editor and set your server name in it. Then run:
 
 ```sh
 cd "$HOME/frozen-flame-server-beta" && bash ./start-server.sh
 ```
 
-[Back up your world](./SETTINGS.md#back-up-your-world) before switching versions. To return an installation to the normal version, run its command with `-beta public` in place of `-beta candidate`.
+[Back up your world](./SETTINGS.md#back-up-your-world) before switching versions. To return an installation to the normal version, run its command with `-beta public` in place of `-beta experimental`.
+
+If you already run a `candidate` server, run the SteamCMD update with `-beta experimental` in the same install folder and leave your saves and `Game.ini` where they are.

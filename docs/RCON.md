@@ -1,4 +1,12 @@
-# RCON
+# Server console and RCON
+
+## Server console
+
+The server console shows server events, public chat, and command replies. Type commands directly into it, such as `help` to list available commands. Command input is enabled by default in an interactive console. Use `-NoLocalConsole` to turn input off.
+
+The full log is in `FrozenFlame/Saved/Logs`. In Docker, the container shows the full log. Use RCON to send commands to a Docker server.
+
+## RCON
 
 RCON lets you administer your server from a client on your local network or VPN. It stays off until you set a password.
 

@@ -29,8 +29,9 @@ Use the player IDs shown by `Admin_GetOnlinePlayers`. Angle brackets mark requir
 - `Admin_SaveWorld` saves the world.
 - `Admin_SaveProfiles` saves connected players' characters.
 - `Admin_SaveAll` saves the world and connected players' characters.
-- `Admin_Shutdown` stops the server.
-- `Admin_Restart` stops the server. Your server launcher must start it again.
+- `Admin_Shutdown` saves the world and stops the server.
+- `Admin_Restart` saves the world and stops the server. Your server launcher must start it again.
+- If saving fails, the server keeps running. Repeat the command within 60 seconds to stop without saving.
 - `Admin_EnableMaintenanceMode <Enabled> <KickNonTesters> [KickReason]` changes maintenance mode. Use `1` to enable it and `0` to disable it. Set `KickNonTesters` to `True` to disconnect players without tester access.
 - `Admin_ScheduleMaintenanceMode <Seconds>` schedules maintenance.
 - `Admin_CancelScheduledMaintenanceMode` cancels scheduled maintenance.

@@ -83,7 +83,7 @@ MonstersHealthMultiplier=2.0
 
 ## Manage your server
 
-With [RCON](./docs/RCON.md) you can kick or ban players, save the world, send messages, and give items while the server is running.
+Use the [server console or RCON](./docs/RCON.md) to kick or ban players, save the world, send messages, or give items while the server is running.
 
 - [All commands](./RCON.commands)
 - [Item IDs](https://github.com/misterialgames/FrozenFlameMods/blob/main/names/items.md) for giving items to players
@@ -91,7 +91,7 @@ With [RCON](./docs/RCON.md) you can kick or ban players, save the world, send me
 ## More guides
 
 - [Settings, ports, and backups](./docs/SETTINGS.md)
-- [Updates and the beta server](./docs/STEAMCMD.md)
+- [Updates and the experimental server](./docs/STEAMCMD.md)
 - [Docker](./docs/DOCKER.md)
 
 See the [Frozen Flame mods guide](https://github.com/misterialgames/FrozenFlameMods) for installing mods on a dedicated server.
