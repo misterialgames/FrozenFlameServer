@@ -66,7 +66,7 @@ Give your friends the server address. They add it to their saved servers in the 
 
 ## Change the game rules
 
-[Game.ini](./Game.ini) holds the rules of your world: player and monster damage, monster health, leveling speed, day length, PvP, what drops on death, building costs, and more. Each setting has a short explanation in the file.
+[Game.ini](./Game.ini) holds the rules of your world: player and monster damage, monster health, leveling speed, day length, PvP, what drops on death, harvest yields, building costs, and support. Each setting has a short explanation in the file.
 
 1. Start the server once, then stop it.
 2. Copy [Game.ini](./Game.ini) to the config folder. Create the folder if needed.
